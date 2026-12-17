@@ -1,0 +1,7 @@
+// ==========================================
+// Execute in the @thingsdb scope
+// ==========================================
+
+
+// Create the data collection
+new_collection('data');

@@ -1,7 +1,0 @@
-new_collection('data');
-new_module('me', 'github.com/thingsdb/module-go-mysqlendpoint@v4.0.0');
-token = new_token('admin');
-set_module_conf('me', {
-  thingsdb_token: token,
-});
-

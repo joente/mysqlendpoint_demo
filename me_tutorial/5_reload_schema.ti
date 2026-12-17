@@ -1,0 +1,6 @@
+// ==========================================
+// Execute in any scope you like
+// ==========================================
+
+// Tell the module to reload the schema
+me.reload();

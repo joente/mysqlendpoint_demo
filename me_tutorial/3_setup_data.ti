@@ -1,5 +1,6 @@
 // ==========================================
-// //data collection
+// Execute in the @collection:data scope
+// (Refresh scopes, second icon next to "run")
 // ==========================================
 
 new_type('Supplier', HID);
