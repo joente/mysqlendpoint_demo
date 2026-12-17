@@ -1,0 +1,140 @@
+// ==========================================
+// //schema collection
+// ==========================================
+
+suppliers = Table{
+  columns: [
+    Column{
+      name: 'supplier_id',
+      nullable: false,
+      writable: false, // Auto-assigned by ThingsDB '#'
+      primary: true,
+      auto_increment: true,  // Must be true so ThingsDB can assign the ID
+      type: ColumnType{UINT64},
+    },
+    Column{
+      name: 'name',
+      nullable: false,
+      writable: true,
+      primary: false,
+      type: ColumnType{TEXT},
+    },
+    Column{
+      name: 'country',
+      nullable: false,
+      writable: true,
+      primary: false,
+      type: ColumnType{TINYTEXT},
+    },
+    Column{
+      name: 'city',
+      nullable: true,
+      writable: true,
+      primary: false,
+      type: ColumnType{TINYTEXT},
+    },
+  ],
+  name: 'suppliers',
+  comment: 'Outdoor gear suppliers',
+  scope: '//data',
+  select: Select{
+    all: '.suppliers.map_wrap();',
+    count: '.suppliers.len();',
+    filter: '.suppliers.filter(closure(filter)).map_wrap();'
+  },
+  mutate: Mutate{
+    update: '.suppliers.filter(closure(filter)).each(|item| item.assign(values));',
+    insert: '.suppliers.push(Supplier(values));',
+    delete: '.suppliers.remove(closure(filter));',
+  },
+};
+
+articles = Table{
+  columns: [
+    Column{
+      name: 'article_id',
+      nullable: false,
+      writable: false, // Auto-assigned by ThingsDB '#'
+      primary: true,
+      auto_increment: true,  // Must be true so ThingsDB can assign the ID
+      type: ColumnType{UINT64},
+    },
+    Column{
+      name: 'name',
+      nullable: false,
+      writable: true,
+      primary: false,
+      type: ColumnType{TEXT},
+    },
+    Column{
+      name: 'category',
+      nullable: false,
+      writable: true,
+      primary: false,
+      type: ColumnType{TINYTEXT},
+    },
+    Column{
+      name: 'description',
+      nullable: true,
+      writable: true,
+      primary: false,
+      type: ColumnType{TEXT},
+    },
+    Column{
+      name: 'price',
+      nullable: false,
+      writable: true,
+      primary: false,
+      type: ColumnType{FLOAT32},
+    },
+    Column{
+      name: 'stock',
+      nullable: false,
+      writable: true,
+      primary: false,
+      type: ColumnType{INT32},
+    },
+    Column{
+      name: 'supplier_id',
+      nullable: false,
+      writable: true,
+      primary: false,
+      type: ColumnType{UINT64},
+      foreign_key: ForeignKey{
+        table: 'suppliers',
+        column: 'supplier_id',
+      },
+    },
+  ],
+  name: 'articles',
+  comment: 'Outdoor gear catalog',
+  scope: '//data',
+  select: Select{
+    all: '.articles.map_wrap();',
+    count: '.articles.len();',
+    filter: '.articles.filter(closure(filter)).map_wrap();'
+  },
+  mutate: Mutate{
+    update: '.articles.filter(closure(filter)).each(|item| item.assign(values));',
+    insert: '.articles.push(Article(values));',
+    delete: '.articles.remove(closure(filter));',
+  },
+};
+
+.database = 'outdoor_shop';
+.tables.add(suppliers);
+.tables.add(articles);
+
+// Read/Write admin user
+.users.add(User{
+    username: 'iris',
+    password: 'siri',
+    write: true,
+});
+
+// Read-only analyst/viewer user
+.users.add(User{
+    username: 'nissa',
+    password: 'pass',
+    write: false,
+});

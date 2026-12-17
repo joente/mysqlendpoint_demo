@@ -1,0 +1,142 @@
+// ==========================================
+// //data collection
+// ==========================================
+
+new_type('Supplier', HID);
+new_type('Article', HID);
+
+// Using '#' exposes the internal ThingsDB ID as a read-only integer property
+set_type('Supplier', {
+    supplier_id: '#',
+    name: 'str',
+    country: 'str',
+    city: 'str?',
+});
+
+set_type('Article', {
+    article_id: '#',
+    name: 'str',
+    category: 'str',
+    description: 'str?',
+    price: 'float',
+    stock: 'int',
+    supplier_id: 'int', // Stores the internal supplier_id
+});
+
+// Define the 'row' order for flat relational mapping
+mod_type('Supplier', 'row', ['supplier_id', 'name', 'country', 'city']);
+mod_type('Article', 'row', ['article_id', 'name', 'category', 'description', 'price', 'stock', 'supplier_id']);
+
+// 1. Create Suppliers first so we can reference their internal IDs
+.suppliers = [
+    Supplier{ name: 'Nordic Trail Gear', country: 'Sweden', city: 'Gothenburg' },
+    Supplier{ name: 'Alpine Summit Co.', country: 'Switzerland', city: 'Zurich' },
+    Supplier{ name: 'Carpathian Outdoors', country: 'Ukraine', city: 'Lviv' },
+    Supplier{ name: 'RoamFree Equipment', country: 'Netherlands', city: nil },
+];
+
+// Grab the generated internal IDs for clean linking
+s_nordic = .suppliers[0].supplier_id;
+s_alpine = .suppliers[1].supplier_id;
+s_carpathian = .suppliers[2].supplier_id;
+s_roam = .suppliers[3].supplier_id;
+
+// 2. Create 12 realistic Articles
+.articles = [
+    Article{
+        name: 'Ultralight 2P Tent',
+        category: 'Shelter',
+        description: '3-season freestanding tent, 1.4kg',
+        price: 249.95,
+        stock: 14,
+        supplier_id: s_nordic,
+    },
+    Article{
+        name: 'Arctic Down Sleeping Bag',
+        category: 'Sleep',
+        description: '800-fill hydrophobic down, comfort to -10C',
+        price: 319.00,
+        stock: 6,
+        supplier_id: s_nordic,
+    },
+    Article{
+        name: 'Insulated Sleeping Pad',
+        category: 'Sleep',
+        description: 'R-value 4.5 ultralight air mat',
+        price: 115.50,
+        stock: 22,
+        supplier_id: s_nordic,
+    },
+    Article{
+        name: 'Titanium Wood Stove',
+        category: 'Kitchen',
+        description: 'Foldable twig stove for backpacking',
+        price: 64.95,
+        stock: 18,
+        supplier_id: s_carpathian,
+    },
+    Article{
+        name: '750ml Titanium Pot',
+        category: 'Kitchen',
+        description: nil,
+        price: 34.50,
+        stock: 40,
+        supplier_id: s_carpathian,
+    },
+    Article{
+        name: 'Piezo Pocket Burner',
+        category: 'Kitchen',
+        description: 'Compact wind-resistant gas stove',
+        price: 29.95,
+        stock: 35,
+        supplier_id: s_carpathian,
+    },
+    Article{
+        name: 'Carbon Trekking Poles',
+        category: 'Hardware',
+        description: 'Pair of collapsible poles with cork grips',
+        price: 89.00,
+        stock: 12,
+        supplier_id: s_alpine,
+    },
+    Article{
+        name: 'Micro Crampons',
+        category: 'Hardware',
+        description: 'Stainless steel traction cleats for icy trails',
+        price: 54.00,
+        stock: 8,
+        supplier_id: s_alpine,
+    },
+    Article{
+        name: '65L Expedition Pack',
+        category: 'Packs',
+        description: 'Adjustable torso frame with integrated rain cover',
+        price: 210.00,
+        stock: 9,
+        supplier_id: s_alpine,
+    },
+    Article{
+        name: '20L Waterproof Daypack',
+        category: 'Packs',
+        description: 'Roll-top dry bag backpack',
+        price: 45.00,
+        stock: 27,
+        supplier_id: s_roam,
+    },
+    Article{
+        name: 'Merino Wool Base Layer',
+        category: 'Apparel',
+        description: '200gsm breathable thermal top',
+        price: 75.00,
+        stock: 30,
+        supplier_id: s_roam,
+    },
+    Article{
+        name: 'Emergency Bivy Sack',
+        category: 'Shelter',
+        description: nil,
+        price: 19.95,
+        stock: 50,
+        supplier_id: s_roam,
+    },
+];
