@@ -141,3 +141,5 @@ s_roam = .suppliers[3].supplier_id;
         supplier_id: s_roam,
     },
 ];
+
+'Data collection setup complete!';

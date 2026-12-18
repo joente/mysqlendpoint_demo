@@ -3,4 +3,4 @@
 // ==========================================
 
 // Tell the module to reload the schema
-me.reload();
+mysqlendpoint.reload();

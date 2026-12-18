@@ -138,3 +138,5 @@ articles = Table{
     password: 'pass',
     write: false,
 });
+
+'Schema collection setup complete!';

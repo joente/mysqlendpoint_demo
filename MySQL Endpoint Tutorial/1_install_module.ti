@@ -3,12 +3,12 @@
 // ==========================================
 
 // Install the module
-new_module('me', 'github.com/thingsdb/module-go-mysqlendpoint@v4.0.2');
+new_module('mysqlendpoint', 'github.com/thingsdb/module-go-mysqlendpoint@v4.0.2');
 
 // Create a token and use the token to configure the module
 token = new_token('admin');
 
-set_module_conf('me', {
+set_module_conf('mysqlendpoint', {
   // encryption_key: 'my-secrey-key',   // Optional encryption key
   thingsdb_token: token,
 });
